@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omar Mohamed | Respiratory Therapist</title>
+<style>
+  :root{
+    --primary:#0e7c86;
+    --primary-dark:#075c64;
+    --accent:#3fb8a8;
+    --bg:#f4fbfb;
+    --card:#ffffff;
+    --text:#1f3438;
+    --muted:#5b7378;
+    --border:#e0eef0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{text-decoration:none;color:inherit;}
+
+  /* Scroll reveal */
+  .reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+  .reveal-left{
+    opacity:0;
+    transform:translateX(-50px);
+    transition:opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-left.visible{opacity:1;transform:translateX(0);}
+  .reveal-right{
+    opacity:0;
+    transform:translateX(50px);
+    transition:opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-right.visible{opacity:1;transform:translateX(0);}
+  .reveal-scale{
+    opacity:0;
+    transform:scale(0.85);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-scale.visible{opacity:1;transform:scale(1);}
+
+  /* stagger delays for grids */
+  .stagger > *{
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .stagger.visible > *{opacity:1;transform:translateY(0);}
+  .stagger.visible > *:nth-child(1){transition-delay:0.05s;}
+  .stagger.visible > *:nth-child(2){transition-delay:0.1s;}
+  .stagger.visible > *:nth-child(3){transition-delay:0.15s;}
+  .stagger.visible > *:nth-child(4){transition-delay:0.2s;}
+  .stagger.visible > *:nth-child(5){transition-delay:0.25s;}
+  .stagger.visible > *:nth-child(6){transition-delay:0.3s;}
+  .stagger.visible > *:nth-child(7){transition-delay:0.35s;}
+  .stagger.visible > *:nth-child(8){transition-delay:0.4s;}
+  .stagger.visible > *:nth-child(9){transition-delay:0.45s;}
+  .stagger.visible > *:nth-child(10){transition-delay:0.5s;}
+
+  @keyframes floatY{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-14px);}
+  }
+  @keyframes pulseRing{
+    0%{box-shadow:0 0 0 0 rgba(63,184,168,0.55);}
+    70%{box-shadow:0 0 0 22px rgba(63,184,168,0);}
+    100%{box-shadow:0 0 0 0 rgba(63,184,168,0);}
+  }
+  @keyframes fadeInDown{
+    from{opacity:0;transform:translateY(-24px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes fadeInUp{
+    from{opacity:0;transform:translateY(24px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes gradientShift{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+  @keyframes spinSlow{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+  }
+
+  /* Header */
+  header{
+    background:linear-gradient(120deg, var(--primary), var(--accent), var(--primary));
+    background-size:200% 200%;
+    animation:gradientShift 8s ease infinite;
+    color:#fff;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    transition:box-shadow 0.3s ease;
+  }
+  header.scrolled{
+    box-shadow:0 4px 20px rgba(0,0,0,0.18);
+  }
+  .nav-wrap{
+    max-width:1100px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 24px;
+  }
+  .logo{
+    font-size:1.3rem;
+    font-weight:700;
+    letter-spacing:0.5px;
+    animation:fadeInDown 0.8s ease;
+  }
+  .logo span{font-weight:300;opacity:0.85;}
+  nav ul{
+    display:flex;
+    list-style:none;
+    gap:28px;
+  }
+  nav ul li a{
+    position:relative;
+    font-weight:500;
+    padding:6px 2px;
+    transition:0.25s;
+  }
+  nav ul li a::after{
+    content:'';
+    position:absolute;
+    left:0;bottom:-2px;
+    width:0%;
+    height:2px;
+    background:#fff;
+    transition:width 0.3s ease;
+  }
+  nav ul li a:hover::after{width:100%;}
+  .menu-toggle{display:none;background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer;transition:transform 0.3s ease;}
+  .menu-toggle:hover{transform:rotate(90deg);}
+
+  /* Hero */
+  .hero{
+    max-width:1100px;
+    margin:0 auto;
+    padding:70px 24px 50px;
+    display:flex;
+    align-items:center;
+    gap:50px;
+    flex-wrap:wrap;
+  }
+  .hero-text{flex:1 1 420px;}
+  .hero-text p.tag{
+    color:var(--primary);
+    font-weight:600;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    font-size:0.85rem;
+    margin-bottom:10px;
+    animation:fadeInUp 0.7s ease 0.1s both;
+  }
+  .hero-text h1{
+    font-size:2.6rem;
+    color:var(--primary-dark);
+    margin-bottom:14px;
+    animation:fadeInUp 0.7s ease 0.25s both;
+  }
+  .hero-text h2{
+    font-size:1.2rem;
+    font-weight:500;
+    color:var(--muted);
+    margin-bottom:20px;
+    animation:fadeInUp 0.7s ease 0.4s both;
+  }
+  .hero-text p.desc{
+    color:var(--muted);
+    margin-bottom:26px;
+    max-width:520px;
+    animation:fadeInUp 0.7s ease 0.55s both;
+  }
+  .btn-group{display:flex;gap:14px;flex-wrap:wrap;animation:fadeInUp 0.7s ease 0.7s both;}
+  .btn{
+    display:inline-block;
+    padding:12px 26px;
+    border-radius:30px;
+    font-weight:600;
+    transition:transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+  }
+  .btn-primary{
+    background:var(--primary);
+    color:#fff;
+    box-shadow:0 8px 20px rgba(14,124,134,0.25);
+  }
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-4px);box-shadow:0 14px 28px rgba(14,124,134,0.35);}
+  .btn-outline{
+    border:2px solid var(--primary);
+    color:var(--primary);
+  }
+  .btn-outline:hover{background:var(--primary);color:#fff;transform:translateY(-4px);}
+
+  .hero-img{
+    flex:1 1 280px;
+    display:flex;
+    justify-content:center;
+    animation:fadeInUp 0.8s ease 0.3s both;
+  }
+  .hero-img .img-frame{
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    overflow:hidden;
+    border:8px solid #fff;
+    box-shadow:0 15px 40px rgba(14,124,134,0.25);
+    background:var(--card);
+    animation:floatY 5s ease-in-out infinite, pulseRing 2.8s ease-out infinite;
+    transition:transform 0.4s ease;
+  }
+  .hero-img .img-frame:hover{transform:scale(1.05);}
+  .hero-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  /* Sections common */
+  section{
+    max-width:1100px;
+    margin:0 auto;
+    padding:60px 24px;
+  }
+  .section-title{
+    text-align:center;
+    margin-bottom:40px;
+  }
+  .section-title p.tag{
+    color:var(--primary);
+    font-weight:600;
+    text-transform:uppercase;
+    font-size:0.85rem;
+    letter-spacing:1px;
+    margin-bottom:8px;
+  }
+  .section-title h2{
+    font-size:2rem;
+    color:var(--primary-dark);
+  }
+  .section-title .underline{
+    width:60px;
+    height:4px;
+    background:var(--accent);
+    margin:14px auto 0;
+    border-radius:4px;
+  }
+
+  /* About */
+  .about{background:var(--card);}
+  .about-content{
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+    align-items:flex-start;
+  }
+  .about-text{flex:2 1 400px;color:var(--muted);}
+  .about-text p{margin-bottom:16px;}
+  .about-facts{
+    flex:1 1 250px;
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:24px;
+  }
+  .about-facts div{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid var(--border);
+    font-size:0.95rem;
+  }
+  .about-facts div:last-child{border-bottom:none;}
+  .about-facts span.label{color:var(--muted);}
+  .about-facts span.value{font-weight:600;color:var(--text);}
+
+  /* Skills */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:18px;
+  }
+  .skill-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+    text-align:center;
+    transition:transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .skill-card:hover{
+    transform:translateY(-8px) scale(1.03);
+    box-shadow:0 14px 30px rgba(14,124,134,0.15);
+    border-color:var(--accent);
+  }
+  .skill-card .icon{
+    width:46px;height:46px;
+    margin:0 auto 12px;
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:1.3rem;font-weight:700;
+    transition:transform 0.3s ease;
+  }
+  .skill-card:hover .icon{transform:rotate(8deg) scale(1.1);}
+  .skill-card h3{font-size:1rem;color:var(--primary-dark);margin-bottom:4px;}
+
+  /* Experience */
+  .experience{background:var(--card);}
+  .timeline{
+    position:relative;
+    padding-left:30px;
+    border-left:3px solid var(--border);
+  }
+  .timeline-item{
+    position:relative;
+    margin-bottom:36px;
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:22px 24px;
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .timeline-item:hover{
+    transform:translateX(6px);
+    box-shadow:0 10px 26px rgba(14,124,134,0.12);
+  }
+  .timeline-item::before{
+    content:'';
+    position:absolute;
+    left:-39px;
+    top:24px;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--accent);
+    border:3px solid #fff;
+    box-shadow:0 0 0 3px var(--accent);
+    animation:pulseRing 2.5s ease-out infinite;
+  }
+  .timeline-item h3{color:var(--primary-dark);font-size:1.1rem;margin-bottom:4px;}
+  .timeline-item .meta{
+    color:var(--muted);
+    font-size:0.85rem;
+    margin-bottom:12px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .timeline-item ul{
+    padding-left:20px;
+    color:var(--muted);
+    font-size:0.93rem;
+  }
+  .timeline-item ul li{margin-bottom:6px;}
+
+  /* Education */
+  .education-card{
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:24px;
+    display:flex;
+    gap:18px;
+    align-items:center;
+  }
+  .education-card .badge{
+    width:54px;height:54px;flex-shrink:0;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:1.2rem;
+  }
+  .education-card h3{color:var(--primary-dark);}
+  .education-card p{color:var(--muted);font-size:0.9rem;}
+
+  /* Contact */
+  .contact{background:var(--card);}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+  }
+  .contact-card{
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:26px;
+    text-align:center;
+    transition:transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .contact-card:hover{border-color:var(--accent);transform:translateY(-6px) scale(1.02);box-shadow:0 14px 30px rgba(14,124,134,0.15);}
+  .contact-card .icon{
+    width:50px;height:50px;
+    margin:0 auto 14px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;
+    transition:transform 0.3s ease;
+  }
+  .contact-card:hover .icon{transform:rotate(360deg);}
+  .contact-card h3{color:var(--primary-dark);margin-bottom:6px;font-size:1rem;}
+  .contact-card p{color:var(--muted);font-size:0.93rem;}
+
+  /* Footer */
+  footer{
+    background:var(--primary-dark);
+    color:#dff5f3;
+    text-align:center;
+    padding:26px;
+    font-size:0.9rem;
+  }
+
+  #backToTop{
+    position:fixed;
+    bottom:26px;
+    right:26px;
+    width:48px;height:48px;
+    border-radius:50%;
+    border:none;
+    background:var(--primary);
+    color:#fff;
+    font-size:1.3rem;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(14,124,134,0.35);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(20px);
+    transition:opacity 0.3s ease, transform 0.3s ease, background 0.3s ease, visibility 0.3s;
+    z-index:200;
+  }
+  #backToTop.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
+  #backToTop:hover{background:var(--primary-dark);transform:translateY(-4px);}
+
+  /* Mobile */
+  @media(max-width:760px){
+    nav ul{
+      position:absolute;
+      top:64px;left:0;right:0;
+      background:var(--primary-dark);
+      flex-direction:column;
+      padding:18px 24px;
+      gap:16px;
+      display:none;
+    }
+    nav ul.show{display:flex;}
+    .menu-toggle{display:block;}
+    .hero{flex-direction:column;text-align:center;}
+    .btn-group{justify-content:center;}
+    .about-content{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">Omar <span>Mohamed</span></div>
+    <button class="menu-toggle" id="menuToggle">&#9776;</button>
+    <nav>
+      <ul id="navMenu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="tag">Respiratory Care Specialist</p>
+    <h1>Omar Mohamed</h1>
+    <h2>Respiratory Therapist Student &middot; Al Nas Hospital</h2>
+    <p class="desc">
+      A dedicated Respiratory Care student passionate about critical care medicine, pulmonary rehabilitation,
+      and advanced medical technologies that improve patients' quality of life. Committed to evidence-based
+      practice, professionalism, and lifelong learning in the healthcare field.
+    </p>
+    <div class="btn-group">
+      <a href="#contact" class="btn btn-primary">Get In Touch</a>
+      <a href="#experience" class="btn btn-outline">View Experience</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="img-frame">
+      <img src="Screenshot 2026-06-30 202200.png" alt="Omar Mohamed">
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-title reveal">
+    <p class="tag">Get To Know Me</p>
+    <h2>About Me</h2>
+    <div class="underline"></div>
+  </div>
+  <div class="about-content">
+    <div class="about-text reveal-left">
+      <p>
+        I am a Respiratory Care student with a strong passion for healthcare, critical care, and improving
+        patients' quality of life. I am committed to building a solid foundation in respiratory therapy through
+        continuous learning, clinical training, and evidence-based practice.
+      </p>
+      <p>
+        I am particularly interested in pulmonary care, critical care medicine, and the use of advanced medical
+        technologies to support patients with respiratory conditions. I believe that compassion, professionalism,
+        and lifelong learning are essential qualities for every healthcare professional.
+      </p>
+      <p>
+        As I continue my academic journey, I am eager to connect with healthcare professionals, mentors, and
+        fellow students, gain valuable clinical experience, and contribute to delivering safe, high-quality
+        patient care.
+      </p>
+    </div>
+    <div class="about-facts reveal-right">
+      <div><span class="label">Location</span><span class="value">Cairo, Egypt</span></div>
+      <div><span class="label">Current Role</span><span class="value">Respiratory Therapist</span></div>
+      <div><span class="label">Hospital</span><span class="value">Al Nas Hospital</span></div>
+      <div><span class="label">Education</span><span class="value">MUST University</span></div>
+      <div><span class="label">Phone</span><span class="value">01005724052</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="section-title reveal">
+    <p class="tag">Clinical Expertise</p>
+    <h2>Skills & Endorsements</h2>
+    <div class="underline"></div>
+  </div>
+  <div class="skills-grid stagger">
+    <div class="skill-card"><div class="icon">RT</div><h3>Respiratory Care</h3></div>
+    <div class="skill-card"><div class="icon">VT</div><h3>Mechanical Ventilation</h3></div>
+    <div class="skill-card"><div class="icon">O2</div><h3>Oxygen Therapy</h3></div>
+    <div class="skill-card"><div class="icon">AT</div><h3>Aerosol Therapy</h3></div>
+    <div class="skill-card"><div class="icon">SX</div><h3>Suction</h3></div>
+    <div class="skill-card"><div class="icon">TR</div><h3>Tracheostomy</h3></div>
+    <div class="skill-card"><div class="icon">PR</div><h3>Pulmonary Rehabilitation</h3></div>
+    <div class="skill-card"><div class="icon">HD</div><h3>Heart Disease Care</h3></div>
+    <div class="skill-card"><div class="icon">CH</div><h3>Congenital Heart Disease</h3></div>
+    <div class="skill-card"><div class="icon">AS</div><h3>Asthma Management</h3></div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="section-title reveal">
+    <p class="tag">Clinical Journey</p>
+    <h2>Experience</h2>
+    <div class="underline"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal-left">
+      <h3>Respiratory Therapist — Al Nas Hospital</h3>
+      <div class="meta">
+        <span>Internship</span>
+        <span>&bull;</span>
+        <span>Apr 2026 – Present</span>
+        <span>&bull;</span>
+        <span>Cairo, Egypt · On-site</span>
+      </div>
+      <ul>
+        <li>Advanced Clinical Fellowship in Respiratory Therapy by Respiratory Gate Academy, conducted at Al Nas Hospital.</li>
+        <li>Fundamentals & Patient Assessment: physical assessment, chest auscultation, vital signs monitoring, and care planning.</li>
+        <li>Advanced Aerosol Therapy: aerosol physics, drug-delivery mechanisms, and nebulizer/inhaler deposition optimization.</li>
+        <li>Healthcare Ethics & Conduct: medical ethics, patient autonomy, confidentiality, and professional communication.</li>
+        <li>Mechanical Ventilation Mastery: invasive and non-invasive ventilation (NIV) modes, settings, and alarm troubleshooting.</li>
+        <li>Critical Care & Airway Management: bedside ICU rotations, airway clearance, and management of critically ill patients.</li>
+        <li>Pulmonary Diagnostics & Rehab: interpreting ABGs, spirometry, and rehabilitation strategies.</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal-left">
+      <h3>Respiratory Therapist — Al Nas Hospital</h3>
+      <div class="meta">
+        <span>Internship</span>
+        <span>&bull;</span>
+        <span>Jan 2026</span>
+        <span>&bull;</span>
+        <span>Cairo, Egypt · On-site</span>
+      </div>
+      <ul>
+        <li>Respiratory Care Fundamentals Bootcamp covering anatomy, physiology, patient assessment, and vital signs.</li>
+        <li>Oxygen therapy principles, aerosol therapy, and airway management basics.</li>
+        <li>Infection prevention, patient safety, and respiratory care equipment introduction.</li>
+        <li>Basic Life Support (BLS) awareness and professional teamwork in healthcare settings.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="education" id="education">
+  <div class="section-title reveal">
+    <p class="tag">Academic Background</p>
+    <h2>Education</h2>
+    <div class="underline"></div>
+  </div>
+  <div class="education-card reveal-scale">
+    <div class="badge">M</div>
+    <div>
+      <h3>Misr University for Science and Technology</h3>
+      <p>Bachelor of Applied Science (BASc), Respiratory Care Therapy/Therapist</p>
+      <p>Sep 2024 – Present</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-title reveal">
+    <p class="tag">Let's Connect</p>
+    <h2>Contact Information</h2>
+    <div class="underline"></div>
+  </div>
+  <div class="contact-grid stagger">
+    <div class="contact-card">
+      <div class="icon">&#9742;</div>
+      <h3>Phone</h3>
+      <p><a href="tel:01005724052">01005724052</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">&#128205;</div>
+      <h3>Location</h3>
+      <p>Cairo, Egypt</p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">&#127973;</div>
+      <h3>Hospital</h3>
+      <p>Al Nas Hospital</p>
+    </div>
+  </div>
+</section>
+
+<button id="backToTop" aria-label="Back to top">&#8593;</button>
+
+<footer>
+  &copy; <span id="year"></span> Omar Mohamed — Respiratory Therapist. All rights reserved.
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const menuToggle = document.getElementById('menuToggle');
+  const navMenu = document.getElementById('navMenu');
+  menuToggle.addEventListener('click', () => navMenu.classList.toggle('show'));
+  document.querySelectorAll('#navMenu a').forEach(link=>{
+    link.addEventListener('click', () => navMenu.classList.remove('show'));
+  });
+
+  // Header shadow on scroll
+  const header = document.querySelector('header');
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 30){
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+    if(window.scrollY > 400){
+      backToTop.classList.add('show');
+    } else {
+      backToTop.classList.remove('show');
+    }
+  });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // Scroll reveal animations
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15, rootMargin:'0px 0px -60px 0px'});
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
